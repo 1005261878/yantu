@@ -3,7 +3,6 @@
 !/.gitignore
 !/README.md
 !/SPEC.md
-!/TESTING.md
 !/build.ps1
 !/settings.gradle
 !/app/

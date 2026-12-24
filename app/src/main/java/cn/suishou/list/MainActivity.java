@@ -12,6 +12,7 @@ import android.widget.TextView;
 import java.util.List;
 
 public final class MainActivity extends Ui {
+    private static final String SETUP="长按桌面空白处，打开「小组件」或「窗口小工具」，把「随手清单」拖到空白页。长按组件，拖动边框调整大小。";
     private boolean history;
     private LinearLayout tabs,body;
     private ScrollView scroll;
@@ -65,7 +66,7 @@ public final class MainActivity extends Ui {
         if(android.os.Build.VERSION.SDK_INT >= 26 && m.isRequestPinAppWidgetSupported() && m.requestPinAppWidget(
                 new ComponentName(this,Board.class),null,null)) return;
         new AlertDialog.Builder(this).setTitle("添加到桌面")
-            .setMessage("长按桌面空白处，打开「小组件」或「窗口小工具」，把「随手清单」拖到空白页。长按组件可调整大小。")
+            .setMessage(SETUP)
             .setPositiveButton("知道了",null).show();
     }
     private void render() {
@@ -81,6 +82,11 @@ public final class MainActivity extends Ui {
             "点文字可编辑或删除。桌面每区显示最近 40 条，可上下滚动，点区标题查看全部。",14,MUTED,false);
         tip.setPadding(dp(8),dp(16),dp(8),0);
         body.addView(tip);
+        if(!history) {
+            TextView guide=text(SETUP,14,MUTED,false);
+            guide.setPadding(dp(8),dp(10),dp(8),0);
+            body.addView(guide);
+        }
         if(focusGoal!=null) {
             boolean goal=focusGoal;
             focusGoal=null;
@@ -118,7 +124,8 @@ public final class MainActivity extends Ui {
             divider.setBackgroundColor(0xffe9eee9);
             card.addView(divider,-1,dp(1));
             LinearLayout row=box(true);
-            TextView label=text(item.label,17,INK,false);
+            row.setMinimumHeight(dp(56));
+            TextView label=text(item.label,18,INK,false);
             label.setPadding(0,dp(14),dp(6),dp(14));
             label.setOnClickListener(v->edit(goal,item.id));
             label.setFocusable(true);
