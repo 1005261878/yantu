@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">随手清单</string>
+    <string name="desc">在桌面记待办、看目标，轻点圆圈即可完成待办。</string>
+    <style name="App" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:colorAccent">#126B57</item>
+        <item name="android:windowBackground">#F4F6F2</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">#F4F6F2</item>
+        <item name="android:navigationBarColor">#203832</item>
+    </style>
+    <style name="Entry" parent="android:style/Theme.Material.Light.Dialog.NoActionBar">
+        <item name="android:windowBackground">@drawable/paper</item>
+        <item name="android:colorAccent">#126B57</item>
+        <item name="android:windowMinWidthMinor">0dp</item>
+        <item name="android:windowMinWidthMajor">0dp</item>
+        <item name="android:backgroundDimAmount">0.32</item>
+    </style>
+</resources>
