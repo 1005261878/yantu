@@ -18,7 +18,16 @@ public final class EntryActivity extends Ui {
     private boolean goal;
     private boolean committed;
     @Override protected void onCreate(Bundle state) {
+        long completeId=getIntent().getLongExtra(Board.COMPLETE_TASK,0);
+        if(completeId>0) setTheme(android.R.style.Theme_NoDisplay);
         super.onCreate(state);
+        if(completeId>0) {
+            // Finish before creating the editor or requesting keyboard focus.
+            Store.get(this).close(completeId,false,true);
+            Board.refresh(this);
+            finish();
+            return;
+        }
         setFinishOnTouchOutside(true);
         id=getIntent().getLongExtra("id",0);
         Store.Item item=id==0 ? null : Store.get(this).find(id);

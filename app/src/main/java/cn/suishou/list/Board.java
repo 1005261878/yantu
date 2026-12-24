@@ -15,7 +15,7 @@ import android.widget.RemoteViews;
 import java.util.List;
 
 public final class Board extends AppWidgetProvider {
-    private static final String DONE = "cn.suishou.list.DONE";
+    static final String COMPLETE_TASK = "cn.suishou.list.COMPLETE_TASK";
     // Bound binder payload size even when the local history grows.
     static final int MAX = 40;
     static void refresh(Context c) {
@@ -31,12 +31,6 @@ public final class Board extends AppWidgetProvider {
     @Override public void onReceive(Context c, Intent i) {
         if (Intent.ACTION_MY_PACKAGE_REPLACED.equals(i.getAction())) {
             refresh(c);
-        } else if (DONE.equals(i.getAction())) {
-            long id = i.getLongExtra("id",0);
-            if (id > 0) {
-                Store.get(c).close(id,false,true);
-                refresh(c);
-            }
         } else super.onReceive(c,i);
     }
     private static void update(Context c, AppWidgetManager m, int[] ids) {
@@ -73,9 +67,8 @@ public final class Board extends AppWidgetProvider {
         v.setEmptyView(list,empty);
         int fill = PendingIntent.FLAG_UPDATE_CURRENT;
         if (Build.VERSION.SDK_INT >= 31) fill |= PendingIntent.FLAG_MUTABLE;
-        PendingIntent tap = goal ? PendingIntent.getActivity(c,list,quick,fill)
-            : PendingIntent.getBroadcast(c,list,new Intent(c,Board.class).setAction(DONE),fill);
-        v.setPendingIntentTemplate(list,tap);
+        // A collection has a single template. Each child supplies its own operation.
+        v.setPendingIntentTemplate(list,PendingIntent.getActivity(c,list,quick,fill));
         if (Build.VERSION.SDK_INT >= 31) {
             Modern.header(c,v,goal,title,add,empty);
             Modern.bind(c,v,list,items);
@@ -89,10 +82,13 @@ public final class Board extends AppWidgetProvider {
         RemoteViews r = new RemoteViews(c.getPackageName(),item.goal?R.layout.goal:R.layout.task);
         r.setTextViewText(R.id.label,item.label);
         if (Build.VERSION.SDK_INT >= 31) Modern.sizeRow(c,r);
-        // Only the check control carries a task ID. List taps outside it cannot finish a task.
-        int hit = item.goal ? R.id.item : R.id.mark;
-        r.setContentDescription(hit,(item.goal?"编辑目标，":"完成待办，")+item.label);
-        r.setOnClickFillInIntent(hit,new Intent().putExtra("id",item.id));
+        int edit = item.goal ? R.id.item : R.id.label;
+        r.setContentDescription(edit,(item.goal?"编辑目标，":"编辑待办，")+item.label);
+        r.setOnClickFillInIntent(edit,new Intent().putExtra("id",item.id));
+        if (!item.goal) {
+            r.setContentDescription(R.id.mark,"完成待办，"+item.label);
+            r.setOnClickFillInIntent(R.id.mark,new Intent().putExtra(COMPLETE_TASK,item.id));
+        }
         return r;
     }
     @android.annotation.TargetApi(31)
