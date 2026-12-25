@@ -2,7 +2,7 @@
 param(
     [string]$Kit = "$PSScriptRoot\..\..\work\kit",
     [string]$BuildDir = "$PSScriptRoot\..\..\work\build",
-    [string]$Out = "$PSScriptRoot\..\Suishou-1.3.apk",
+    [string]$Out = "$PSScriptRoot\..\Suishou-1.4.apk",
     [string]$SigningDir = "$PSScriptRoot\..\..\work\signing"
 )
 $ErrorActionPreference = 'Stop'
@@ -20,7 +20,7 @@ function Invoke-BuildTool([string]$exe) {
 $manifest=(Get-Content "$src\AndroidManifest.xml" -Encoding UTF8 -Raw).Replace('<manifest ', '<manifest package="cn.suishou.list" ')
 [IO.File]::WriteAllText("$build\AndroidManifest.xml",$manifest)
 Invoke-BuildTool "$bt\aapt2.exe" compile --dir "$src\res" -o "$build\resources.zip"
-Invoke-BuildTool "$bt\aapt2.exe" link -o "$build\base.apk" -I $androidJar --manifest "$build\AndroidManifest.xml" --java "$build\gen" --min-sdk-version 25 --target-sdk-version 35 --version-code 4 --version-name 1.3 "$build\resources.zip"
+Invoke-BuildTool "$bt\aapt2.exe" link -o "$build\base.apk" -I $androidJar --manifest "$build\AndroidManifest.xml" --java "$build\gen" --min-sdk-version 25 --target-sdk-version 35 --version-code 5 --version-name 1.4 "$build\resources.zip"
 $sources=(Get-ChildItem "$src\java","$build\gen" -Recurse -Filter *.java).FullName
 Invoke-BuildTool "$jdk\bin\javac.exe" "-J-Duser.language=en" -encoding UTF-8 -source 8 -target 8 "-Xlint:-options" -bootclasspath "$androidJar;$bt\core-lambda-stubs.jar" -d "$build\classes" @sources
 Invoke-BuildTool "$jdk\bin\jar.exe" cf "$build\compiled.jar" -C "$build\classes" .

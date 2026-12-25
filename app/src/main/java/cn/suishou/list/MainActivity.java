@@ -79,7 +79,7 @@ public final class MainActivity extends Ui {
         gap(body,14);
         View goals=section(true);
         TextView tip=text(history?"点文字可编辑或删除，恢复后重新显示在桌面。":
-            "点文字可编辑或删除。桌面点羽毛完成待办，点旗子打卡，再点一次撤销。目标每页最多两项，点箭头翻页。",14,MUTED,false);
+            "点文字可编辑或删除，或达成长期目标。桌面点羽毛完成待办，点旗子打卡，再点一次撤销。目标每页最多两项，点箭头翻页。",14,MUTED,false);
         tip.setPadding(dp(8),dp(16),dp(8),0);
         body.addView(tip);
         if(!history) {
@@ -107,7 +107,7 @@ public final class MainActivity extends Ui {
         round(card,PAPER,22);
         card.setPadding(dp(14),dp(10),dp(10),dp(10));
         LinearLayout heading=box(true);
-        String name=history?(goal?"已归档目标":"已完成待办"):(goal?"长期目标":"近期待办");
+        String name=history?(goal?"已达成/归档目标":"已完成待办"):(goal?"长期目标":"近期待办");
         int accent=goal?BROWN:GREEN;
         flex(heading,text(name+"  "+entries.size(),18,accent,true));
         if(!history) heading.addView(action("＋ 添加",accent,goal?PEACH:SOFT,v->edit(goal,0)));
@@ -135,8 +135,16 @@ public final class MainActivity extends Ui {
                 log.setContentDescription("查看打卡记录，"+item.label);
                 row.addView(log);
             }
-            String verb=history?"恢复":goal?"归档":"完成";
+            String verb=history?"恢复":goal?"达成":"完成";
             TextView button=action(verb,accent,goal?PEACH:SOFT,v->{
+                if(goal && !item.closed) {
+                    new AlertDialog.Builder(this).setTitle("确认达成目标？")
+                        .setMessage("目标将从桌面移除，打卡记录保留。可在已完成与归档中恢复。")
+                        .setNegativeButton("取消",null).setPositiveButton("确认达成",(d,w)->{
+                            db.close(item.id,true,true); Board.refresh(this); render();
+                        }).show();
+                    return;
+                }
                 db.close(item.id,goal,!item.closed);
                 Board.refresh(this);
                 render();

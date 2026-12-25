@@ -76,6 +76,10 @@ public final class EntryActivity extends Ui {
         });
         sheet.addView(input,-1,-2);
         gap(sheet,12);
+        if(item!=null && goal && !item.closed) {
+            sheet.addView(action("达成目标",BROWN,PEACH,v->confirmGoal()),-1,-2);
+            gap(sheet,8);
+        }
         LinearLayout buttons=box(true);
         if(item!=null) {
             buttons.addView(action("删除",RED,0,v->new AlertDialog.Builder(this)
@@ -98,6 +102,28 @@ public final class EntryActivity extends Ui {
         if(focus && input!=null && input.hasFocus()) {
             input.post(()->getSystemService(InputMethodManager.class).showSoftInput(input,InputMethodManager.SHOW_IMPLICIT));
         }
+    }
+    private void confirmGoal() {
+        if(committed) return;
+        Store.Item item=Store.get(this).find(id);
+        if(item==null || !item.goal || item.closed) {finish();return;}
+        getSystemService(InputMethodManager.class).hideSoftInputFromWindow(input.getWindowToken(),0);
+        input.clearFocus();
+        String message="目标将从桌面移除，打卡记录保留。可在已完成与归档中恢复。";
+        if(!item.label.equals(input.getText().toString())) message+="\n未保存的文字修改不会生效。";
+        new AlertDialog.Builder(this).setTitle("确认达成目标？").setMessage(message)
+            .setNegativeButton("取消",null).setPositiveButton("确认达成",(d,w)->{
+                if(committed) return;
+                try {
+                    Store.get(this).close(id,true,true);
+                } catch(android.database.SQLException e) {
+                    Toast.makeText(this,"操作失败，请稍后重试",Toast.LENGTH_LONG).show();
+                    return;
+                }
+                committed=true;
+                Board.refresh(this);
+                finish();
+            }).show();
     }
     private void save() {
         if(committed) return;
