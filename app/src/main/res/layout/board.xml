@@ -1,44 +1,56 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent"
-    android:orientation="vertical" android:padding="8dp" android:background="@drawable/paper">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="3"
-        android:orientation="vertical" android:layout_marginBottom="4dp">
-        <LinearLayout android:id="@+id/task_header" android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical">
-            <TextView android:id="@+id/task_title" android:layout_width="0dp" android:layout_weight="1"
-                android:layout_height="match_parent" android:paddingStart="12dp" android:gravity="center_vertical"
-                android:text="近期待办" android:textStyle="bold" android:textSize="18sp" android:textColor="#105944"
-                android:maxLines="1" android:ellipsize="end"/>
-            <FrameLayout android:id="@+id/task_add" android:layout_width="48dp" android:layout_height="48dp" android:contentDescription="添加近期待办">
-                <ImageView android:id="@+id/task_plus" android:layout_width="36dp" android:layout_height="36dp" android:layout_gravity="center"
-                    android:background="@drawable/mint" android:src="@drawable/plus" android:padding="6dp" android:scaleType="fitCenter"/>
-            </FrameLayout>
+    android:background="@drawable/paper" android:clipToOutline="true" android:orientation="vertical">
+
+    <FrameLayout android:id="@+id/task_area" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="5">
+        <ImageView android:id="@+id/sky" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:importantForAccessibility="no"/>
+        <ImageView android:id="@+id/task_water" android:layout_width="78dp" android:layout_height="88dp"
+            android:layout_gravity="bottom|end" android:layout_marginEnd="16dp" android:layout_marginBottom="16dp"
+            android:scaleType="fitXY" android:importantForAccessibility="no"/>
+        <ListView android:id="@+id/task_list" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:divider="@android:color/transparent" android:dividerHeight="0dp" android:scrollbars="vertical"
+            android:paddingStart="8dp" android:paddingEnd="50dp" android:paddingTop="8dp" android:paddingBottom="4dp"/>
+        <TextView android:id="@+id/task_empty" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:paddingStart="18dp" android:paddingEnd="54dp" android:gravity="start|center_vertical"
+            android:text="打开随手清单，刷新桌面" android:textSize="16sp" android:textColor="#265D6C"/>
+        <ImageView android:id="@+id/task_title" android:layout_width="48dp" android:layout_height="48dp"
+            android:layout_gravity="bottom|end" android:contentDescription="管理近期待办"/>
+        <ImageView android:id="@+id/task_add" android:layout_width="48dp" android:layout_height="48dp"
+            android:layout_gravity="top|end" android:padding="11dp" android:scaleType="fitCenter"
+            android:src="@drawable/plus" android:contentDescription="添加近期待办"/>
+        <TextView android:id="@+id/undo" android:layout_width="64dp" android:layout_height="48dp"
+            android:layout_gravity="bottom|end" android:visibility="gone" android:gravity="center"
+            android:background="@drawable/paper" android:text="撤销" android:textSize="15sp"
+            android:textColor="#265D6C" android:contentDescription="撤销刚才完成的待办"/>
+    </FrameLayout>
+
+    <FrameLayout android:id="@+id/goal_area" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="2">
+        <ImageView android:id="@+id/goal_water" android:layout_width="58dp" android:layout_height="65dp"
+            android:layout_gravity="bottom|end" android:layout_marginEnd="16dp" android:layout_marginBottom="8dp"
+            android:scaleType="fitXY" android:importantForAccessibility="no"/>
+        <ListView android:id="@+id/goal_list" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:divider="@android:color/transparent" android:dividerHeight="0dp" android:scrollbars="vertical"
+            android:paddingStart="8dp" android:paddingEnd="50dp" android:paddingTop="2dp" android:paddingBottom="4dp"/>
+        <TextView android:id="@+id/goal_empty" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:paddingStart="18dp" android:paddingEnd="54dp" android:gravity="start|center_vertical"
+            android:text="打开随手清单后刷新目标" android:textSize="16sp" android:textColor="#91431C"/>
+        <ImageView android:id="@+id/goal_title" android:layout_width="48dp" android:layout_height="48dp"
+            android:layout_gravity="bottom|end" android:contentDescription="管理长期目标"/>
+        <ImageView android:id="@+id/goal_add" android:layout_width="48dp" android:layout_height="48dp"
+            android:layout_gravity="top|end" android:padding="11dp" android:scaleType="fitCenter"
+            android:src="@drawable/add_goal" android:contentDescription="添加长期目标"/>
+    </FrameLayout>
+    <FrameLayout android:id="@+id/footer" android:layout_width="match_parent" android:layout_height="94dp">
+        <ImageView android:id="@+id/hills" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:scaleType="fitXY" android:importantForAccessibility="no"/>
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center"
+            android:layout_gravity="bottom|center_horizontal">
+            <TextView android:id="@+id/prev" android:layout_width="48dp" android:layout_height="48dp" android:gravity="center"
+                android:textColor="#1B312D" android:text="‹" android:textSize="26sp" android:contentDescription="上一页目标"/>
+            <TextView android:id="@+id/pages" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:gravity="center" android:textColor="#1B312D" android:textSize="12sp"/>
+            <TextView android:id="@+id/next" android:layout_width="48dp" android:layout_height="48dp" android:gravity="center"
+                android:textColor="#1B312D" android:text="›" android:textSize="26sp" android:contentDescription="下一页目标"/>
         </LinearLayout>
-        <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
-            <ListView android:id="@+id/task_list" android:layout_width="match_parent" android:layout_height="match_parent"
-                android:divider="@android:color/transparent" android:dividerHeight="1dp" android:scrollbars="vertical"/>
-            <TextView android:id="@+id/task_empty" android:layout_width="match_parent" android:layout_height="match_parent"
-                android:text="请先打开一次随手清单，刷新桌面" android:gravity="center"
-                android:textSize="16sp" android:textColor="#487264"/>
-        </FrameLayout>
-    </LinearLayout>
-    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="2"
-        android:orientation="vertical" android:background="@drawable/peach">
-        <LinearLayout android:id="@+id/goal_header" android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical">
-            <TextView android:id="@+id/goal_title" android:layout_width="0dp" android:layout_weight="1"
-                android:layout_height="match_parent" android:paddingStart="12dp" android:gravity="center_vertical"
-                android:text="长期目标" android:textStyle="bold" android:textSize="18sp" android:textColor="#8B4017"
-                android:maxLines="1" android:ellipsize="end"/>
-            <FrameLayout android:id="@+id/goal_add" android:layout_width="48dp" android:layout_height="48dp" android:contentDescription="添加长期目标">
-                <ImageView android:id="@+id/goal_plus" android:layout_width="36dp" android:layout_height="36dp" android:layout_gravity="center"
-                    android:background="@drawable/apricot" android:src="@drawable/add_goal" android:padding="6dp" android:scaleType="fitCenter"/>
-            </FrameLayout>
-        </LinearLayout>
-        <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
-            <ListView android:id="@+id/goal_list" android:layout_width="match_parent" android:layout_height="match_parent"
-                android:divider="@android:color/transparent" android:dividerHeight="1dp" android:scrollbars="vertical"/>
-            <TextView android:id="@+id/goal_empty" android:layout_width="match_parent" android:layout_height="match_parent"
-                android:text="刷新后可在这里查看目标" android:gravity="center"
-                android:textSize="16sp" android:textColor="#965029"/>
-        </FrameLayout>
-    </LinearLayout>
+    </FrameLayout>
 </LinearLayout>

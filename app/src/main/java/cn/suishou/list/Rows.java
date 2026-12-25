@@ -13,11 +13,16 @@ public final class Rows extends RemoteViewsService {
         return new RemoteViewsFactory() {
             private List<Store.Item> items = Collections.emptyList();
             public void onCreate() { onDataSetChanged(); }
-            public void onDataSetChanged() { items=Store.get(Rows.this).list(goal,false,Board.MAX); }
+            private int available;
+            public void onDataSetChanged() {
+                int widget=intent.getIntExtra(Board.WIDGET,0);
+                available=Board.textWidth(Rows.this,widget);
+                items=Board.items(Rows.this,widget,goal);
+            }
             public void onDestroy() { items=Collections.emptyList(); }
             public int getCount() { return items.size(); }
             public RemoteViews getViewAt(int p) {
-                return p<0 || p>=items.size()?null:Board.row(Rows.this,items.get(p));
+                return p<0 || p>=items.size()?null:Board.row(Rows.this,items.get(p),p,available,items.size());
             }
             public RemoteViews getLoadingView() { return null; }
             public int getViewTypeCount() { return 1; }

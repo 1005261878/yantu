@@ -1,6 +1,12 @@
 <resources>
     <string name="app_name">随手清单</string>
-    <string name="desc">在桌面记待办、看目标，轻点圆圈即可完成待办。</string>
+    <string name="desc">点羽圈完成待办，点旗子为目标打卡。</string>
+    <style name="Flight" parent="android:style/Theme.Translucent.NoTitleBar">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowDisablePreview">true</item>
+    </style>
     <style name="App" parent="android:style/Theme.Material.Light.NoActionBar">
         <item name="android:fontFamily">sans-serif</item>
         <item name="android:colorAccent">#126B57</item>

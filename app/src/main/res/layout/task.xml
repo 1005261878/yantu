@@ -2,8 +2,9 @@
     android:id="@+id/item" android:layout_width="match_parent" android:layout_height="wrap_content"
     android:gravity="center_vertical" android:minHeight="56dp" android:paddingTop="4dp" android:paddingBottom="4dp" android:orientation="horizontal">
     <ImageView android:id="@+id/mark" android:layout_width="48dp" android:layout_height="48dp"
-        android:src="@drawable/check" android:scaleType="fitCenter" android:padding="10dp"/>
-    <TextView android:id="@+id/label" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:textSize="18sp" android:paddingStart="4dp" android:textColor="#1C352F" android:paddingEnd="12dp"
-        android:paddingTop="6dp" android:paddingBottom="6dp" android:maxLines="2" android:ellipsize="end"/>
+        android:src="@drawable/feather" android:scaleType="fitCenter" android:padding="12dp"/>
+    <FrameLayout android:id="@+id/label" android:layout_width="match_parent" android:layout_height="48dp">
+        <ImageView android:id="@+id/script" android:layout_width="match_parent" android:layout_height="26dp"
+            android:layout_gravity="center_vertical" android:scaleType="fitStart" android:importantForAccessibility="no"/>
+    </FrameLayout>
 </LinearLayout>

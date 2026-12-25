@@ -79,7 +79,7 @@ public final class MainActivity extends Ui {
         gap(body,14);
         View goals=section(true);
         TextView tip=text(history?"点文字可编辑或删除，恢复后重新显示在桌面。":
-            "点文字可编辑或删除。桌面每区显示最近 40 条，可上下滚动，点区标题查看全部。",14,MUTED,false);
+            "点文字可编辑或删除。桌面点羽毛完成待办，点旗子打卡，再点一次撤销。目标每页最多两项，点箭头翻页。",14,MUTED,false);
         tip.setPadding(dp(8),dp(16),dp(8),0);
         body.addView(tip);
         if(!history) {
@@ -130,6 +130,11 @@ public final class MainActivity extends Ui {
             label.setOnClickListener(v->edit(goal,item.id));
             label.setFocusable(true);
             flex(row,label);
+            if(goal) {
+                TextView log=action("记录",MUTED,0,v->showCheckins(item));
+                log.setContentDescription("查看打卡记录，"+item.label);
+                row.addView(log);
+            }
             String verb=history?"恢复":goal?"归档":"完成";
             TextView button=action(verb,accent,goal?PEACH:SOFT,v->{
                 db.close(item.id,goal,!item.closed);
@@ -142,6 +147,17 @@ public final class MainActivity extends Ui {
         }
         body.addView(card,-1,-2);
         return card;
+    }
+    private void showCheckins(Store.Item goal) {
+        List<String> days=db.checkins(goal.id);
+        StringBuilder message=new StringBuilder(goal.label).append("\n\n");
+        if(days.isEmpty()) message.append(goal.closed?"暂无打卡记录":"暂无打卡记录。点桌面目标左侧的旗子，记下今天的进展。");
+        else {
+            message.append("累计打卡 ").append(days.size()).append(" 天\n");
+            for(String day:days) message.append('\n').append(day);
+        }
+        new AlertDialog.Builder(this).setTitle("打卡记录").setMessage(message)
+            .setPositiveButton("关闭",null).show();
     }
     private void edit(boolean goal,long id) {
         startActivity(new Intent(this,EntryActivity.class).putExtra("goal",goal).putExtra("id",id));

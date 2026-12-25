@@ -19,13 +19,25 @@ public final class EntryActivity extends Ui {
     private boolean committed;
     @Override protected void onCreate(Bundle state) {
         long completeId=getIntent().getLongExtra(Board.COMPLETE_TASK,0);
-        if(completeId>0) setTheme(android.R.style.Theme_NoDisplay);
+        long check=getIntent().getLongExtra(Board.CHECK,0);
+        boolean arrive=getIntent().getBooleanExtra(Flight.ARRIVE,false);
+        if(check>0)setTheme(android.R.style.Theme_NoDisplay);
+        else if(completeId>0||arrive)setTheme(R.style.Flight);
         super.onCreate(state);
-        if(completeId>0) {
-            // Finish before creating the editor or requesting keyboard focus.
-            Store.get(this).close(completeId,false,true);
+        if(arrive){Flight.show(this,true);return;}
+        if(check>0){
+            Store.get(this).setCheckin(check,getIntent().getStringExtra("day"),
+                    getIntent().getBooleanExtra("checked",true));
             Board.refresh(this);
             finish();
+            return;
+        }
+        if(completeId>0) {
+            Store.Item old=Store.get(this).find(completeId);
+            if(old==null||old.closed||old.goal){finish();return;}
+            Store.get(this).close(completeId,false,true);
+            Board.completed(this,getIntent().getIntExtra(Board.WIDGET,0),old);
+            Flight.show(this,false);
             return;
         }
         setFinishOnTouchOutside(true);
@@ -43,12 +55,13 @@ public final class EntryActivity extends Ui {
         input=new EditText(this);
         input.setId(android.R.id.edit);
         input.setHint(goal?"例如，一个月内提升 AI 编程能力":"例如，今晚买两个苹果");
-        input.setTextSize(18);
+        input.setTextSize(20);
         input.setTextColor(INK);
         input.setHintTextColor(MUTED);
         input.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_FLAG_CAP_SENTENCES|
                 InputType.TYPE_TEXT_FLAG_IME_MULTI_LINE);
         input.setHorizontallyScrolling(false);
+        input.setTypeface(Board.face(this));
         input.setMaxLines(4);
         input.setFilters(new InputFilter[]{new InputFilter.LengthFilter(500)});
         input.setImeOptions(EditorInfo.IME_ACTION_DONE|EditorInfo.IME_FLAG_NO_EXTRACT_UI);
@@ -97,7 +110,10 @@ public final class EntryActivity extends Ui {
             return;
         }
         committed=true;
+        int widget=getIntent().getIntExtra(Board.WIDGET,0);
+        if(id==0 && goal)Board.newest(this,widget);
         Board.refresh(this);
+        if(id==0 && !goal && widget!=0)Flight.afterSave(this);
         finish();
     }
 }

@@ -4,4 +4,4 @@
     android:minResizeWidth="185dp" android:minResizeHeight="215dp"
     android:resizeMode="horizontal|vertical" android:widgetCategory="home_screen"
     android:initialLayout="@layout/board" android:previewLayout="@layout/board"
-    android:description="@string/desc" android:updatePeriodMillis="0"/>
+    android:description="@string/desc" android:updatePeriodMillis="1800000"/>
