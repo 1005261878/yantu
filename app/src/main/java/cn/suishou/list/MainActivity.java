@@ -12,7 +12,7 @@ import android.widget.TextView;
 import java.util.List;
 
 public final class MainActivity extends Ui {
-    private static final String SETUP="长按桌面空白处，打开「小组件」或「窗口小工具」，把「随手清单」拖到空白页。长按组件，拖动边框调整大小。";
+    private static final String SETUP="长按桌面空白处，打开「小组件」或「窗口小工具」，把「桌面随手清单·燕途」拖到空白页。长按组件，拖动边框调整大小。";
     private boolean history;
     private LinearLayout tabs,body;
     private ScrollView scroll;
@@ -28,7 +28,7 @@ public final class MainActivity extends Ui {
         root.setFitsSystemWindows(true);
         LinearLayout header=box(true);
         header.setPadding(dp(18),dp(14),dp(12),dp(12));
-        flex(header,text("随手清单",25,INK,true));
+        flex(header,text("燕途",25,INK,true));
         header.addView(action("添加到桌面",GREEN,SOFT,v->pin()));
         root.addView(header,-1,-2);
         tabs=box(true);

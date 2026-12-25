@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">随手清单</string>
+    <string name="app_name">桌面随手清单·燕途</string>
     <string name="desc">点羽圈完成待办，点旗子为目标打卡。</string>
     <style name="Flight" parent="android:style/Theme.Translucent.NoTitleBar">
         <item name="android:windowBackground">@android:color/transparent</item>

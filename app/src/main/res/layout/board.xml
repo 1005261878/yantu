@@ -12,7 +12,7 @@
             android:paddingStart="8dp" android:paddingEnd="50dp" android:paddingTop="8dp" android:paddingBottom="4dp"/>
         <TextView android:id="@+id/task_empty" android:layout_width="match_parent" android:layout_height="match_parent"
             android:paddingStart="18dp" android:paddingEnd="54dp" android:gravity="start|center_vertical"
-            android:text="打开随手清单，刷新桌面" android:textSize="16sp" android:textColor="#265D6C"/>
+            android:text="打开燕途，刷新桌面" android:textSize="16sp" android:textColor="#265D6C"/>
         <ImageView android:id="@+id/task_title" android:layout_width="48dp" android:layout_height="48dp"
             android:layout_gravity="bottom|end" android:contentDescription="管理近期待办"/>
         <ImageView android:id="@+id/task_add" android:layout_width="48dp" android:layout_height="48dp"
@@ -33,7 +33,7 @@
             android:paddingStart="8dp" android:paddingEnd="50dp" android:paddingTop="2dp" android:paddingBottom="4dp"/>
         <TextView android:id="@+id/goal_empty" android:layout_width="match_parent" android:layout_height="match_parent"
             android:paddingStart="18dp" android:paddingEnd="54dp" android:gravity="start|center_vertical"
-            android:text="打开随手清单后刷新目标" android:textSize="16sp" android:textColor="#91431C"/>
+            android:text="打开燕途后刷新目标" android:textSize="16sp" android:textColor="#91431C"/>
         <ImageView android:id="@+id/goal_title" android:layout_width="48dp" android:layout_height="48dp"
             android:layout_gravity="bottom|end" android:contentDescription="管理长期目标"/>
         <ImageView android:id="@+id/goal_add" android:layout_width="48dp" android:layout_height="48dp"
